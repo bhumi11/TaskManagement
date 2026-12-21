@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TaskManagement.Api/TaskManagement.Api.csproj" />
+    <Project Path="src/TaskManagement.AppServices/TaskManagement.AppServices.csproj" />
+    <Project Path="src/TaskManagement.Command/TaskManagement.Command.csproj" />
+    <Project Path="src/TaskManagement.DTO/TaskManagement.DTO.csproj" />
+    <Project Path="src/TaskManagement.Infrastructure/TaskManagement.Infrastructure.csproj" />
+    <Project Path="src/TaskManagement.Queries/TaskManagement.Queries.csproj" />
+    <Project Path="src/TaskManagement.Resources/TaskManagement.Resources.csproj" />
+  </Folder>
+</Solution>
