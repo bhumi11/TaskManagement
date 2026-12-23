@@ -12,5 +12,6 @@ public static class AppConstants
     {
         public const string AdminOnly = "AdminOnly";
         public const string HasUserId = "HasUserId";
+        public const string Frontend = "Frontend";
     }
 }
