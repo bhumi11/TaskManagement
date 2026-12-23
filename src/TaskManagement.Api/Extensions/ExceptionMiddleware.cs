@@ -16,6 +16,10 @@ public class ExceptionMiddleware(ILogger<ExceptionMiddleware> logger, IHostEnvir
         {
             await WriteProblemAsync(context, StatusCodes.Status400BadRequest, "Validation failed", ex.Message, ex.Errors);
         }
+        catch (UnauthorizedException ex)
+        {
+            await WriteProblemAsync(context, StatusCodes.Status401Unauthorized, "Unauthorized", ex.Message);
+        }
         catch (NotFoundException ex)
         {
             await WriteProblemAsync(context, StatusCodes.Status404NotFound, "Not found", ex.Message);

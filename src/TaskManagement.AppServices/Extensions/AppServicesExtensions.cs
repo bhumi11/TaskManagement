@@ -10,6 +10,8 @@ public static class AppServicesExtensions
     {
         services.AddScoped<IProjectService, ProjectService>();
         services.AddScoped<ITaskService, TaskService>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddSingleton<IJwtTokenService, JwtTokenService>();
         return services;
     }
 }
