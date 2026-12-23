@@ -9,4 +9,6 @@ public interface IProjectService
     Task<int> CreateProjectAsync(CreateProjectRequestDto request, int ownerId, CancellationToken cancellationToken = default);
     Task<bool> UpdateProjectAsync(int id, UpdateProjectRequestDto request, CancellationToken cancellationToken = default);
     Task<bool> DeleteProjectAsync(int id, CancellationToken cancellationToken = default);
+
+    Task<List<ProjectDetailsDto>> GetProjectDetailsAsync(CancellationToken cancellationToken = default);
 }

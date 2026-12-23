@@ -45,4 +45,8 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
         var deleted = await projectService.DeleteProjectAsync(id, cancellationToken);
         return deleted ? NoContent() : NotFound(); // 204 or 404
     }
+
+    [HttpGet("details")]
+    public async Task<ActionResult<List<ProjectDetailsDto>>> GetDetails(CancellationToken cancellationToken)
+    => Ok(await projectService.GetProjectDetailsAsync(cancellationToken));
 }

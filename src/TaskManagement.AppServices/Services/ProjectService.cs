@@ -22,4 +22,7 @@ public class ProjectService(IMediator mediator) : IProjectService
 
     public Task<bool> DeleteProjectAsync(int id, CancellationToken cancellationToken = default)
         => mediator.Send(new DeleteProjectCommand(id), cancellationToken);
+
+    public Task<List<ProjectDetailsDto>> GetProjectDetailsAsync(CancellationToken cancellationToken = default)
+    => mediator.Send(new GetProjectDetailsQuery(), cancellationToken);
 }
