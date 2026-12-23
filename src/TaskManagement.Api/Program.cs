@@ -17,6 +17,7 @@ builder.Services.AddQueryHandlers();
 builder.Services.AddTransient<ExceptionMiddleware>(); 
 
 var app = builder.Build();
+app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseMiddleware<ExceptionMiddleware>();      
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
