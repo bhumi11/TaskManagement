@@ -11,16 +11,16 @@ public class ProjectService(IMediator mediator) : IProjectService
     public Task<List<ProjectDto>> GetProjectsAsync(CancellationToken cancellationToken = default)
         => mediator.Send(new GetProjectsQuery(), cancellationToken);
 
-    public Task<ProjectDto?> GetProjectByIdAsync(int id, CancellationToken cancellationToken = default)
+    public Task<ProjectDto> GetProjectByIdAsync(int id, CancellationToken cancellationToken = default)
         => mediator.Send(new GetProjectByIdQuery(id), cancellationToken);
 
     public Task<int> CreateProjectAsync(CreateProjectRequestDto request, int ownerId, CancellationToken cancellationToken = default)
         => mediator.Send(new CreateProjectCommand(request.Name, request.Description, ownerId), cancellationToken);
 
-    public Task<bool> UpdateProjectAsync(int id, UpdateProjectRequestDto request, CancellationToken cancellationToken = default)
+    public Task UpdateProjectAsync(int id, UpdateProjectRequestDto request, CancellationToken cancellationToken = default)
         => mediator.Send(new UpdateProjectCommand(id, request.Name, request.Description), cancellationToken);
 
-    public Task<bool> DeleteProjectAsync(int id, CancellationToken cancellationToken = default)
+    public Task DeleteProjectAsync(int id, CancellationToken cancellationToken = default)
         => mediator.Send(new DeleteProjectCommand(id), cancellationToken);
 
     public Task<List<ProjectDetailsDto>> GetProjectDetailsAsync(CancellationToken cancellationToken = default)

@@ -14,10 +14,7 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProjectDto>> GetById(int id, CancellationToken cancellationToken)
-    {
-        var project = await projectService.GetProjectByIdAsync(id, cancellationToken);
-        return project is null ? NotFound() : Ok(project);
-    }
+    => Ok(await projectService.GetProjectByIdAsync(id, cancellationToken));
 
     // TEMPORARY: replaced with the logged-in user's id in Step 12 (JWT)
     private const int TemporaryOwnerId = 1;
@@ -35,15 +32,15 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, UpdateProjectRequestDto request, CancellationToken cancellationToken)
     {
-        var updated = await projectService.UpdateProjectAsync(id, request, cancellationToken);
-        return updated ? NoContent() : NotFound(); // 204 or 404
+        await projectService.UpdateProjectAsync(id, request, cancellationToken);
+        return NoContent(); 
     }
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
-        var deleted = await projectService.DeleteProjectAsync(id, cancellationToken);
-        return deleted ? NoContent() : NotFound(); // 204 or 404
+        await projectService.DeleteProjectAsync(id, cancellationToken);
+        return NoContent(); 
     }
 
     [HttpGet("details")]

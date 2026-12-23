@@ -2,6 +2,7 @@ using TaskManagement.Infrastructure.Extensions;
 using TaskManagement.AppServices.Extensions;
 using TaskManagement.Command.Extensions;
 using TaskManagement.Queries.Extensions;
+using TaskManagement.Api.Extensions; 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -13,9 +14,10 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddAppServices();
 builder.Services.AddCommandHandlers();
 builder.Services.AddQueryHandlers();
+builder.Services.AddTransient<ExceptionMiddleware>(); 
 
 var app = builder.Build();
-
+app.UseMiddleware<ExceptionMiddleware>();      
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

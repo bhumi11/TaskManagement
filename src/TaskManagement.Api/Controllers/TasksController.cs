@@ -12,36 +12,33 @@ public class TasksController(ITaskService taskService) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<PagedResult<TaskDto>>> GetAll(
         int projectId, [FromQuery] TaskQueryParameters parameters, CancellationToken cancellationToken)
-    {
-        var result = await taskService.GetTasksAsync(projectId, parameters, cancellationToken);
-        return result is null ? NotFound() : Ok(result);
-    }
+    => Ok(await taskService.GetTasksAsync(projectId, parameters, cancellationToken));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TaskDetailsDto>> GetById(int projectId, int id, CancellationToken cancellationToken)
-    {
-        var task = await taskService.GetTaskByIdAsync(projectId, id, cancellationToken);
-        return task is null ? NotFound() : Ok(task);
-    }
+    => Ok(await taskService.GetTaskByIdAsync(projectId, id, cancellationToken));
 
     [HttpPost]
     public async Task<ActionResult<TaskDetailsDto>> Create(
         int projectId, CreateTaskRequestDto request, CancellationToken cancellationToken)
     {
         var newId = await taskService.CreateTaskAsync(projectId, request, cancellationToken);
-        if (newId is null)
-            return NotFound(); // project does not exist
-
-        var created = await taskService.GetTaskByIdAsync(projectId, newId.Value, cancellationToken);
-        return CreatedAtAction(nameof(GetById), new { projectId, id = newId.Value }, created);
+        var created = await taskService.GetTaskByIdAsync(projectId, newId, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { projectId, id = newId }, created);
     }
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(
         int projectId, int id, UpdateTaskRequestDto request, CancellationToken cancellationToken)
-        => await taskService.UpdateTaskAsync(projectId, id, request, cancellationToken) ? NoContent() : NotFound();
+        {
+            await taskService.UpdateTaskAsync(projectId, id, request, cancellationToken);
+            return NoContent();
+        } 
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int projectId, int id, CancellationToken cancellationToken)
-        => await taskService.DeleteTaskAsync(projectId, id, cancellationToken) ? NoContent() : NotFound();
+        {
+            await taskService.DeleteTaskAsync(projectId, id, cancellationToken);
+            return NoContent();
+        }
 }

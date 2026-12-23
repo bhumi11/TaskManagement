@@ -2,18 +2,19 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Infrastructure.Contracts;
 using TaskManagement.Infrastructure.Entities;
+using TaskManagement.Resources.Exceptions;
 
 namespace TaskManagement.Command.Tasks;
 
 public class CreateTaskCommandHandler(IUnitOfWork unitOfWork)
-    : IRequestHandler<CreateTaskCommand, int?>
+    : IRequestHandler<CreateTaskCommand, int>
 {
-    public async Task<int?> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
+    public async Task<int> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
     {
         var projectExists = await unitOfWork.Projects.Query()
             .AnyAsync(p => p.Id == request.ProjectId, cancellationToken);
         if (!projectExists)
-            return null;
+            throw new NotFoundException("Project", request.ProjectId);
 
         var task = new TaskItem
         {

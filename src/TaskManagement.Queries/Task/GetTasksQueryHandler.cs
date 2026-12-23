@@ -3,18 +3,19 @@ using Microsoft.EntityFrameworkCore;
 using TaskManagement.DTO.Models.Task;
 using TaskManagement.DTO.Utility;
 using TaskManagement.Infrastructure.Contracts;
+using TaskManagement.Resources.Exceptions;
 
 namespace TaskManagement.Queries.Tasks;
 
 public class GetTasksQueryHandler(IUnitOfWork unitOfWork)
-    : IRequestHandler<GetTasksQuery, PagedResult<TaskDto>?>
+    : IRequestHandler<GetTasksQuery, PagedResult<TaskDto>>
 {
-    public async Task<PagedResult<TaskDto>?> Handle(GetTasksQuery request, CancellationToken cancellationToken)
+    public async Task<PagedResult<TaskDto>> Handle(GetTasksQuery request, CancellationToken cancellationToken)
     {
         var projectExists = await unitOfWork.Projects.Query()
             .AnyAsync(p => p.Id == request.ProjectId, cancellationToken);
         if (!projectExists)
-            return null;
+           throw new NotFoundException("Project", request.ProjectId);
 
         // 1. Build the query. Nothing runs yet (deferred execution).
         var query = unitOfWork.Tasks.Query()

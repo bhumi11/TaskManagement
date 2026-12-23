@@ -2,4 +2,4 @@ using MediatR;
 
 namespace TaskManagement.Command.Project;
 
-public record DeleteProjectCommand(int Id) : IRequest<bool>;
+public record DeleteProjectCommand(int Id) : IRequest;
