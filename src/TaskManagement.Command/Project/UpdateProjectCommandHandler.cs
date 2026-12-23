@@ -13,6 +13,9 @@ public class UpdateProjectCommandHandler(IUnitOfWork unitOfWork)
         if (project is null)
             throw new NotFoundException("Project", request.Id);
 
+        if (!request.IsAdmin && project.OwnerId != request.CurrentUserId)
+            throw new ForbiddenException("You can only change your own projects.");
+
         project.Name = request.Name;
         project.Description = request.Description;
 

@@ -7,6 +7,8 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using TaskManagement.AppServices.Settings;
+using System.Security.Claims;
+using TaskManagement.Resources.Utils;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,6 +45,15 @@ builder.Services
             ValidateLifetime = true
         };
     });
+
+    builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(AppConstants.Policies.AdminOnly,
+        policy => policy.RequireRole(AppConstants.Roles.Admin));      // role-based
+
+    options.AddPolicy(AppConstants.Policies.HasUserId,
+        policy => policy.RequireClaim(ClaimTypes.NameIdentifier));    // claim-based
+});
 
 var app = builder.Build();
 await app.SeedAdminAsync();
