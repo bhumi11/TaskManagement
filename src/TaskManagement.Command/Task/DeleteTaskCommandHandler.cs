@@ -13,7 +13,7 @@ public class DeleteTaskCommandHandler(IUnitOfWork unitOfWork)
         var task = await unitOfWork.Tasks.Query()
             .FirstOrDefaultAsync(t => t.Id == request.Id && t.ProjectId == request.ProjectId, cancellationToken);
         if (task is null)
-            throw new NotFoundException("Project", request.Id);
+            throw new NotFoundException("Task", request.Id);
 
         unitOfWork.Tasks.Remove(task);
         await unitOfWork.SaveChangesAsync(cancellationToken);

@@ -21,6 +21,6 @@ public class GetTaskByIdQueryHandler(IUnitOfWork unitOfWork)
                 t.AssignedToUserId,
                 t.AssignedToUser != null ? t.AssignedToUser.FullName : null,        // LEFT JOIN Users
                 t.CreatedAt))
-            .FirstOrDefaultAsync(cancellationToken)  ?? throw new NotFoundException("Project", request.Id);
+            .FirstOrDefaultAsync(cancellationToken)  ?? throw new NotFoundException("Task", request.Id);
     }
 }
